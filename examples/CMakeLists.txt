@@ -22,6 +22,13 @@ if ("${source_dir}" STREQUAL "${binary_dir}")
     make" )
 endif()
 
+include(FetchContent)
+FetchContent_Declare(
+fmt
+GIT_REPOSITORY https://github.com/fmtlib/fmt.git
+GIT_TAG 11.1.4)
+FetchContent_MakeAvailable(fmt)
+
 #-------------------------------------------------------------------------------
 # todo: fix slate package so it loads blaspp, lapackpp, mpi.
 set( MPI_DETERMINE_LIBRARY_VERSION true )
@@ -47,6 +54,7 @@ set(
     ex13_non_uniform_block_size.cc
     # ex14_scalapack_gemm.cc  # requires -lscalapack
     ex15_set_matrix.cc
+    gemm_benchmark.cpp
 )
 
 enable_testing()
@@ -64,7 +72,7 @@ foreach (src IN LISTS src_list)
     message( "add_executable( ${exe}, ${src} )" )
 
     add_executable( "${exe}" "${src}" )
-    target_link_libraries( "${exe}" slate )
+    target_link_libraries( "${exe}" slate fmt)
 
     list( APPEND txt_list "${txt}" )
     list( APPEND exe_list "${exe}" )
